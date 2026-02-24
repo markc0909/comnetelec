@@ -38,7 +38,7 @@
 <h1>Contact Us</h1>
 <p><br />Office: +613-9912-5410 <br />Mobile: +61412-88-9449</p>
 <h2>Please use the following link to contact us via e-mail.<br /><br />Contact Form</h2>
-<form action="https://formspree.io/f/mqedwzby" method="POST">
+<form id="enquiry-form" action="https://formspree.io/f/mqedwzby" method="POST">
   <label>
     <strong>Name:</strong><br />
     <input type="text" name="name" />
@@ -59,7 +59,8 @@
     <textarea name="message" cols="55" rows="6"></textarea>
   </label>
   <br />
-  <button type="submit">Send</button>
+  <div id="enquiry-form-error" class="enquiry-form-error" aria-live="polite" hidden></div>
+  <button type="submit" id="enquiry-form-submit">Send</button>
 </form>
 </div>
 </div>
@@ -87,5 +88,72 @@
 		<span id="copyright">Designed by <a title="Melbourne Website Design" href="http://www.ndwebsolutions.com">NDWeb Solutions</a> and <a href="http://www.sitecreative.net" target="_blank" title="Opens link to SiteCreative.net in a New Window">SiteCreative</a></span>
 	</div>
 </div>
+<div id="enquiry-success-modal" class="enquiry-modal enquiry-modal-hidden" role="dialog" aria-modal="true" aria-labelledby="enquiry-modal-title">
+	<div class="enquiry-modal-overlay">
+		<div class="enquiry-modal-content">
+			<p id="enquiry-modal-title" class="enquiry-modal-message">Your message has been delivered. We will respond as soon as possible.<br />Thank you</p>
+			<button type="button" id="enquiry-modal-ok">OK</button>
+		</div>
+	</div>
+</div>
+<script>
+(function() {
+	var form = document.getElementById('enquiry-form');
+	var submitBtn = document.getElementById('enquiry-form-submit');
+	var errorEl = document.getElementById('enquiry-form-error');
+	var modal = document.getElementById('enquiry-success-modal');
+	var modalOk = document.getElementById('enquiry-modal-ok');
+	var FORM_URL = 'https://formspree.io/f/mqedwzby';
+
+	function closeModal() {
+		modal.classList.add('enquiry-modal-hidden');
+		document.removeEventListener('keydown', handleEscape);
+	}
+
+	function handleEscape(e) {
+		if (e.key === 'Escape') closeModal();
+	}
+
+	function openModal() {
+		modal.classList.remove('enquiry-modal-hidden');
+		modalOk.focus();
+		document.addEventListener('keydown', handleEscape);
+	}
+
+	modalOk.addEventListener('click', closeModal);
+	modal.querySelector('.enquiry-modal-overlay').addEventListener('click', function(e) {
+		if (e.target === this) closeModal();
+	});
+
+	form.addEventListener('submit', function(e) {
+		e.preventDefault();
+		errorEl.hidden = true;
+		errorEl.textContent = '';
+		submitBtn.disabled = true;
+
+		fetch(FORM_URL, {
+			method: 'POST',
+			body: new FormData(form),
+			headers: { 'Accept': 'application/json' }
+		})
+		.then(function(response) {
+			if (response.ok) {
+				form.reset();
+				openModal();
+			} else {
+				errorEl.textContent = 'Sorry. Something went wrong. Please try again.';
+				errorEl.hidden = false;
+			}
+		})
+		.catch(function() {
+			errorEl.textContent = 'Sorry. Something went wrong. Please try again.';
+			errorEl.hidden = false;
+		})
+		.finally(function() {
+			submitBtn.disabled = false;
+		});
+	});
+})();
+</script>
 </body>
 </html>

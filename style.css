@@ -57,3 +57,11 @@ a:hover	{color:#225799; text-decoration:none;}
 * html .clearfix {height:1%; }
 .clearfix {display:block; }
 /* End hide from IE-mac */
+
+/* Enquiry form modal */
+.enquiry-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; }
+.enquiry-modal.enquiry-modal-hidden { display: none; }
+.enquiry-modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.enquiry-modal-content { position: relative; background: #fff; padding: 30px 40px; border: 2px solid #000; text-align: center; cursor: default; max-width: 90%; }
+.enquiry-modal-message { margin: 0 0 20px 0; line-height: 1.5; }
+.enquiry-form-error { color: #c00; margin-bottom: 10px; }
