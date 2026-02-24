@@ -1,0 +1,59 @@
+/*defaults*/
+body 	{background:#2765AF url('img/body_bg.jpg') repeat-x 0 0; color:#000000; margin:20px 0; padding:0; font-family:"Trebuchet MS", verdana, arial, "Times New Roman", serif; font-size:90%; }
+p		{margin:0; padding:0 0 15px 0; }
+a		{color:#000000; text-decoration:underline; }
+a:hover	{color:#225799; text-decoration:none;}
+
+
+/*structural elements*/
+#container	{margin:0px auto; text-align:center; width:800px; }
+#holder		{width:95%; padding:20px 20px 5px 20px; background:#FFFFFF; text-align:left; border:#000000 solid 2px;}
+#logo		{width:70%; height:95px; float:left;}
+#contactInfo    {width:200px; height:95px; float:left; padding:0px 0px 0px 20px;}
+#elecInfo	{width:30%; height:95px; float:right; font-size:20px; text-align:right;}
+#navigation	{padding:10px 0;  font-size:12px; }
+#mainImage	img	{border:#DADADA solid 8px; margin: 0px 0px 20px 0px;}
+#leftSide	{float:left; width:490px; padding:20px 10px 0px 0px; line-height:160%; }
+#content	{padding:0px 10px 0px 8px;}
+#content2	{float:left; width:700px; padding:0px 10px 10px 10px; line-height:160%;}
+#news		{float:right; width:250px; height: 560px; padding:20px 0; line-height:140%; text-align:justify; }
+#services	{list-style-type:none; padding:0px; margin:0px;}
+#services a 	{border:none; color:#ffffff;}
+#services a:hover {color: #000000;}
+#services a.active{color: #000000;}
+#navigation a.active{text-decoration:underline;}
+#footer		{clear:both; width:95%; font-size:80%; background:#DADADA; margin:5px 0; padding:20px; text-align:left; border:#000000 solid 2px;  }
+#copyright	{ }
+#contactForm 	{padding:0px 0px 20px 0px; }
+.imgright	{float:right; margin: 0px 0px 0px 20px; }
+.imgleft	{float:left; margin: 0px 20px 0px 0px; }
+.blueBorder {border:#2765AF solid 1px;}
+
+
+
+/*headings*/
+.newsItem h1	{color:#225799; margin:0 0 10px 0; padding:0; font-size:130%; font-weight:normal; }
+#content h1		{font-size:170%; font-weight:normal; line-height:130%; margin:0; padding:0 0 20px 0; }
+#content h2		{font-size:130%; font-weight:normal; line-height:130%; margin:0; padding:10px 0 20px 0; }
+#logo h1		{font-weight:normal; font-size:170%; margin:0; padding:0; color:#225799; }
+
+
+/*navigation*/
+#navigation ul 		{margin:0; padding:0; }
+#navigation li 		{margin:0; padding:0; list-style:none; display:inline; }
+#navigation a		{color:#225799; padding:0 20px 0 0; text-decoration:none; }
+#navigation a:hover	{color:#000000; }
+
+#footer ul 		{margin:0 0 5px 0; padding:0; }
+#footer li 		{margin:0; padding:0; list-style:none; display:inline; }
+#footer a		{color:#000000; padding:0 5px 0 0; text-decoration:underline; }
+#footer a:hover	{color:#000000; text-decoration:none; }
+
+
+/*shamelessly borrowed styles from http://www.positionisbackground:#DADADA;everything.net/easyclearing.html*/
+.clearfix:after {content:"."; display:block; height:0; clear:both; visibility:hidden; }
+.clearfix {display:inline-block; }
+/* Hides from IE-mac \*/
+* html .clearfix {height:1%; }
+.clearfix {display:block; }
+/* End hide from IE-mac */
